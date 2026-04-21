@@ -43,7 +43,7 @@ export async function getCollections() {
   };
 }
 
-export function serialize<T>(doc: T): T {
+export function serialize<T = unknown>(doc: unknown): T {
   return JSON.parse(
     JSON.stringify(doc, (_key, val) => {
       if (val && typeof val === "object" && val.constructor?.name === "ObjectId") {
