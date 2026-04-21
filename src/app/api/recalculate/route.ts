@@ -130,7 +130,7 @@ export async function POST() {
     }
 
     // Write final player states back to DB
-    for (const [id, s] of state.entries()) {
+    for (const [id, s] of Array.from(state.entries())) {
       await players.updateOne({ _id: new ObjectId(id) }, { $set: s });
     }
 
