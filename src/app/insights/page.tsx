@@ -6,7 +6,7 @@ import { formatDate, daysSince, winRate } from "@/lib/utils";
 
 async function computeInsights() {
   const { players, matches } = await getCollections();
-  const allPlayers: Player[] = serialize(await players.find({}).toArray());
+  const allPlayers = serialize(await players.find({}).toArray()) as unknown as Player[];
   const allMatches: Match[] = serialize(await matches.find({}).sort({ date: -1 }).toArray());
 
   if (allPlayers.length === 0 || allMatches.length === 0) return null;
